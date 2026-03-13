@@ -1,0 +1,24 @@
+{# model.tmdl - Template for pbi-tools text-based TMDL #}
+model Model
+	culture: {{ default_culture }}
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: {{ default_culture }}
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = [{% for table in tables %}"{{ table }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+
+annotation __PBI_TimeIntelligenceEnabled = {{ time_intelligence_enabled }}
+
+annotation PBIDesktopVersion = {{ desktop_version }}
+
+{% for table in tables %}
+{% if ' ' in table %}
+ref table '{{ table }}'
+{% else %}
+ref table {{ table }}
+{% endif %}
+{% endfor %}
+
+ref cultureInfo {{ default_culture }}

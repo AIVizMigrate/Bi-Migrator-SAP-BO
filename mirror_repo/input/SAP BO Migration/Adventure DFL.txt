@@ -1,0 +1,107 @@
+        
+Data FoundationAdventure DFL
+-------------------------------------------------
+        
+General Information
+-------------------------------------------------
+            
+    Data FoundationAdventure DFL
+    -------------------------------------------------
+    
+    File Name  : Adventure DFL.dfx
+    Modified : Sun Feb 01 14:55:25 UTC 2026
+            
+        Statistics : 
+            List of Values : 0
+            Parameter : 0
+            Table : 6
+            Alias Table : 0
+            Derived Table : 0
+            Standard Table : 6
+            Join : 5
+            Context : 0
+            View : 0
+            TOTAL : 11
+            
+    Properties : 
+        Allow Cartesian Products : :false
+        Multiple SQL statements for each context : :true
+        
+Contexts (0)
+-------------------------------------------------
+        
+Data Sources and Connections
+-------------------------------------------------
+            
+    Data Source
+    -------------------------------------------------
+            
+    ConnectionAdventure Connection
+    -------------------------------------------------
+                
+        Secured Connection
+        -------------------------------------------------
+        Name : Adventure Connection
+        Path : //Adventure Connection.cnx
+        Server Name : @CodehiveSAPBOSe:6400
+        Server Type : Cms
+        
+Families (0)
+-------------------------------------------------
+        
+Joins (5)
+-------------------------------------------------
+            
+    JoinAdventureWorksDW2019.dbo.FactInternetSales.ProductKey=AdventureWorksDW2019.dbo.DimProduct.ProductKey
+    -------------------------------------------------
+            
+    JoinAdventureWorksDW2019.dbo.FactInternetSales.CustomerKey=AdventureWorksDW2019.dbo.DimCustomer.CustomerKey
+    -------------------------------------------------
+            
+    JoinAdventureWorksDW2019.dbo.FactInternetSales.OrderDateKey=AdventureWorksDW2019.dbo.DimDate.DateKey
+    -------------------------------------------------
+            
+    JoinAdventureWorksDW2019.dbo.FactInternetSales.SalesTerritoryKey=AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryKey
+    -------------------------------------------------
+            
+    JoinAdventureWorksDW2019.dbo.DimCustomer.GeographyKey=AdventureWorksDW2019.dbo.DimGeography.GeographyKey
+    -------------------------------------------------
+        
+Tables (6)
+-------------------------------------------------
+            
+    Table: FactInternetSales
+    -------------------------------------------------
+    
+            
+    Table: DimProduct
+    -------------------------------------------------
+    
+            
+    Table: DimCustomer
+    -------------------------------------------------
+    
+            
+    Table: DimDate
+    -------------------------------------------------
+    
+            
+    Table: DimSalesTerritory
+    -------------------------------------------------
+    
+            
+    Table: DimGeography
+    -------------------------------------------------
+    
+        
+Views (1)
+-------------------------------------------------
+            
+    View: Master
+    -------------------------------------------------
+        
+Parameters
+-------------------------------------------------
+        
+List of Values
+-------------------------------------------------

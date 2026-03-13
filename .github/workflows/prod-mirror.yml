@@ -65,7 +65,7 @@ jobs:
           AUTH_URL="https://x-access-token:${{ secrets.MIRROR_AUTH_TOKEN }}@github.com/$REPO_PATH.git"
           git clone "$AUTH_URL" mirror_repo
 
-          rsync -a --delete --exclude='.git' ./ ./mirror_repo/
+          rsync -a --delete --exclude='.git' ./ ./mirror_repo/ || [ $? -eq 24 ]
 
           cd mirror_repo
           git add .

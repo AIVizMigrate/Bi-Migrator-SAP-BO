@@ -1,0 +1,139 @@
+{
+  "$schema": "tableau-report-metadata/1.0.0/schema.json",
+  "metadata": {
+    "source": "tableau",
+    "workbook_name": "{{ workbook_name }}",
+    "workbook_version": "{{ workbook_version | default('unknown') }}",
+    "source_platform": "{{ source_platform | default('unknown') }}",
+    "migration_date": "{{ migration_date | default('') }}"
+  },
+  "summary": {
+    "worksheet_count": {{ worksheet_count | default(0) }},
+    "dashboard_count": {{ dashboard_count | default(0) }},
+    "action_count": {{ action_count | default(0) }},
+    "parameter_count": {{ parameter_count | default(0) }},
+    "datasource_count": {{ datasource_count | default(0) }}
+  },
+  "worksheets": [
+    {%- for ws in worksheets %}
+    {
+      "name": "{{ ws.name }}",
+      "datasource": {{ ws.datasource | tojson if ws.datasource else 'null' }},
+      "title": {{ ws.title | tojson if ws.title else 'null' }},
+      "fields": {
+        "rows": [
+          {%- for field in ws.rows %}
+          {
+            "name": "{{ field.name }}",
+            "role": "{{ field.role }}",
+            "type": "{{ field.type | default('rows') }}"
+          }{%- if not loop.last %},{% endif %}
+          {%- endfor %}
+        ],
+        "columns": [
+          {%- for field in ws.columns %}
+          {
+            "name": "{{ field.name }}",
+            "role": "{{ field.role }}",
+            "type": "{{ field.type | default('cols') }}"
+          }{%- if not loop.last %},{% endif %}
+          {%- endfor %}
+        ],
+        "marks": [
+          {%- for field in ws.marks %}
+          {
+            "name": "{{ field.name }}",
+            "role": "{{ field.role }}",
+            "type": "{{ field.type }}"
+          }{%- if not loop.last %},{% endif %}
+          {%- endfor %}
+        ]
+      },
+      "filters": [
+        {%- for filter in ws.filters %}
+        {
+          "field": "{{ filter.field }}",
+          "filter_type": "{{ filter.filter_type }}",
+          "include_null": {{ filter.include_null | lower }}
+        }{%- if not loop.last %},{% endif %}
+        {%- endfor %}
+      ],
+      "pbi_mapping": {
+        "page_name": "{{ ws.name | replace(' ', '_') }}",
+        "visual_type": "{{ ws.suggested_visual_type | default('table') }}"
+      }
+    }{%- if not loop.last %},{% endif %}
+    {%- endfor %}
+  ],
+  "dashboards": [
+    {%- for db in dashboards %}
+    {
+      "name": "{{ db.name }}",
+      "dimensions": {
+        "width": {{ db.width | default(1200) }},
+        "height": {{ db.height | default(800) }}
+      },
+      "worksheets": {{ db.worksheets | tojson }},
+      "zones": [
+        {%- for zone in db.zones %}
+        {
+          "id": "{{ zone.id }}",
+          "type": "{{ zone.zone_type }}",
+          "position": {
+            "x": {{ zone.x }},
+            "y": {{ zone.y }},
+            "width": {{ zone.width }},
+            "height": {{ zone.height }}
+          },
+          "worksheet_name": {{ zone.worksheet_name | tojson if zone.worksheet_name else 'null' }},
+          "param_name": {{ zone.param_name | tojson if zone.param_name else 'null' }}
+        }{%- if not loop.last %},{% endif %}
+        {%- endfor %}
+      ],
+      "pbi_mapping": {
+        "page_name": "{{ db.name | replace(' ', '_') }}",
+        "layout_type": "dashboard"
+      }
+    }{%- if not loop.last %},{% endif %}
+    {%- endfor %}
+  ],
+  "actions": [
+    {%- for action in actions %}
+    {
+      "name": "{{ action.name }}",
+      "caption": "{{ action.caption }}",
+      "action_type": "{{ action.action_type }}",
+      "activation": "{{ action.activation }}",
+      "source": {
+        "dashboard": {{ action.source_dashboard | tojson if action.source_dashboard else 'null' }},
+        "worksheet": {{ action.source_worksheet | tojson if action.source_worksheet else 'null' }}
+      },
+      "target": {
+        "dashboard": {{ action.target_dashboard | tojson if action.target_dashboard else 'null' }},
+        "worksheets": {{ action.target_worksheets | tojson }}
+      },
+      "url": {{ action.url | tojson if action.url else 'null' }},
+      "fields": {{ action.fields | tojson }},
+      "pbi_mapping": {
+        "interaction_type": "{% if action.action_type == 'filter' %}cross-filter{% elif action.action_type == 'highlight' %}cross-highlight{% elif action.action_type == 'url' %}url-action{% else %}drillthrough{% endif %}"
+      }
+    }{%- if not loop.last %},{% endif %}
+    {%- endfor %}
+  ],
+  "parameters": {{ parameters | tojson }},
+  "datasources": {{ datasources | tojson }},
+  "pbi_page_mapping": [
+    {%- for db in dashboards %}
+    {
+      "source_type": "dashboard",
+      "source_name": "{{ db.name }}",
+      "pbi_page": {
+        "name": "{{ db.name | replace(' ', '_') | replace('&', 'and') | truncate(50, true, '') }}",
+        "display_name": "{{ db.name }}",
+        "width": {{ db.width | default(1280) }},
+        "height": {{ db.height | default(720) }}
+      }
+    }{%- if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}

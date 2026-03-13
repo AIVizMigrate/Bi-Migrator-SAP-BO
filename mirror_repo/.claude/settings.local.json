@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip:*)",
+      "Bash(python3:*)",
+      "Bash(python tests/test_sap_bo_migration.py:*)",
+      "Bash(python scripts/compile/compile_pbit_online.py:*)",
+      "Bash(python -c:*)",
+      "Bash(# Create a test zip and try curl directly cd \"\"test_output/Adventure Project\"\" zip -r /tmp/test_pbit.zip pbit # Try the compile endpoint curl -s -w \"\"\\\\n%{http_code}\"\" -X POST \\\\ -F \"\"file=@/tmp/test_pbit.zip\"\" \\\\ \"\"https://pbi-tools-for-agents-production.up.railway.app/compile\"\")",
+      "Bash(timeout 60 curl:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(python scripts/compile_pbit_online.py:*)",
+      "Bash(python tests/run_migration_test.py:*)",
+      "Bash(pip show:*)",
+      "Bash(pip install:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(npx tsc:*)",
+      "Bash(tree:*)",
+      "Bash(wc:*)"
+    ]
+  }
+}

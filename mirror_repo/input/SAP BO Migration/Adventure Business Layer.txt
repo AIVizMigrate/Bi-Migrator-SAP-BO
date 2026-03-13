@@ -1,0 +1,2627 @@
+        
+Business Layer Adventure Business Layer
+-------------------------------------------------
+        
+General Information
+-------------------------------------------------
+    Modified : Sun Feb 01 00:08:14 UTC 2026
+    Name : Adventure Business Layer
+    Data Foundation : Adventure DFL
+            
+    Statistics
+    -------------------------------------------------
+        Folders : 6
+        Business Layer Views : 0
+        Dimensions : 125
+        Attributes : 0
+        Measures : 7
+        Filters : 0
+        Queries : 0
+        Lists of Values : 0
+        Parameters : 0
+        Navigation Paths : 0
+            
+    Properties
+    -------------------------------------------------
+        Limit size of result set to : 5000 Rows
+        Limit execution time to : 10 minutes
+        Allow use of subqueries : True
+        Allow use of union, intersect, and minus operators : True
+        Multiple SQL statements for each measure : True
+        Allow complex operands in Query Panel : True
+        Allow query stripping : False
+            
+    Dynamic Parameters
+    -------------------------------------------------
+        AUTO_UPDATE_QUERY : No
+        CUMULATIVE_OBJECT_WHERE : No
+        DISABLE_ARRAY_FETCH_SIZE_OPTIMIZATION : No
+        DISTINCT_VALUES : DISTINCT
+        EVAL_WITHOUT_PARENTHESIS : No
+        FORCE_SORTED_LOV : No
+        TRUST_CARDINALITIES : No
+        USE_ENHANCED_QUERY_STRIPPING : No
+        CHECK_INTEGRITY : false
+        
+Object layout
+-------------------------------------------------
+    Adventure Business Layer
+        Dim Customer
+            Customer Key
+            Geography Key
+            Customer Alternate Key
+            Title
+            First Name
+            Middle Name
+            Last Name
+            Name Style
+            Birth Date
+            Marital Status
+            Suffix
+            Gender
+            Email Address
+            Yearly Income
+            Total Children
+            Number Children At Home
+            English Education
+            Spanish Education
+            French Education
+            English Occupation
+            Spanish Occupation
+            French Occupation
+            House Owner Flag
+            Number Cars Owned
+            Address Line1
+            Address Line2
+            Phone
+            Date First Purchase
+            Commute Distance
+        Dim Date
+            Date Key
+            Full Date Alternate Key
+            Day Number Of Week
+            English Day Name Of Week
+            Spanish Day Name Of Week
+            French Day Name Of Week
+            Day Number Of Month
+            Day Number Of Year
+            Week Number Of Year
+            English Month Name
+            Spanish Month Name
+            French Month Name
+            Month Number Of Year
+            Calendar Quarter
+            Calendar Year
+            Calendar Semester
+            Fiscal Quarter
+            Fiscal Year
+            Fiscal Semester
+        Dim Geography
+            Geography Key
+            City
+            State Province Code
+            State Province Name
+            Country Region Code
+            English Country Region Name
+            Spanish Country Region Name
+            French Country Region Name
+            Postal Code
+            Sales Territory Key
+            Ip Address Locator
+        Dim Product
+            Product Key
+            Product Alternate Key
+            Product Subcategory Key
+            Weight Unit Measure Code
+            Size Unit Measure Code
+            English Product Name
+            Spanish Product Name
+            French Product Name
+            Standard Cost
+            Finished Goods Flag
+            Color
+            Safety Stock Level
+            Reorder Point
+            List Price
+            Size
+            Size Range
+            Weight
+            Days To Manufacture
+            Product Line
+            Dealer Price
+            Class
+            Style
+            Model Name
+            Large Photo
+            English Description
+            French Description
+            Chinese Description
+            Arabic Description
+            Hebrew Description
+            Thai Description
+            German Description
+            Japanese Description
+            Turkish Description
+            Start Date
+            End Date
+            Status
+        Dim Sales Territory
+            Sales Territory Key
+            Sales Territory Alternate Key
+            Sales Territory Region
+            Sales Territory Country
+            Sales Territory Group
+            Sales Territory Image
+        Fact Internet Sales
+            Product Key
+            Order Date Key
+            Due Date Key
+            Ship Date Key
+            Customer Key
+            Promotion Key
+            Currency Key
+            Sales Territory Key
+            Sales Order Number
+            Sales Order Line Number
+            Revision Number
+            Order Quantity
+            Unit Price
+            Unit Price Discount Pct
+            Product Standard Cost
+            Total Product Cost
+            Carrier Tracking Number
+            Customer Ponumber
+            Order Date
+            Due Date
+            Ship Date
+            Year (Order)
+            Year (Ship)
+            Year (Due)
+            Extended Amount
+            Freight
+            Discount Amount
+            Sales Amount
+            Tax Amt
+            Total Units Sold
+            Revenue
+        
+Folders
+-------------------------------------------------
+            
+    Folder: Dim Customer
+    -------------------------------------------------
+        Name : Dim Customer
+        Cuid : _27pdUP7yEfC-nNHf3nwARg
+        Path : \
+        State : Active
+            
+    Folder: Dim Date
+    -------------------------------------------------
+        Name : Dim Date
+        Cuid : _28IlgP7yEfC-nNHf3nwARg
+        Path : \
+        State : Active
+            
+    Folder: Dim Geography
+    -------------------------------------------------
+        Name : Dim Geography
+        Cuid : _28Wn8P7yEfC-nNHf3nwARg
+        Path : \
+        State : Active
+            
+    Folder: Dim Product
+    -------------------------------------------------
+        Name : Dim Product
+        Cuid : _28iOIP7yEfC-nNHf3nwARg
+        Path : \
+        State : Active
+            
+    Folder: Dim Sales Territory
+    -------------------------------------------------
+        Name : Dim Sales Territory
+        Cuid : _2-8B4P7yEfC-nNHf3nwARg
+        Path : \
+        State : Active
+            
+    Folder: Fact Internet Sales
+    -------------------------------------------------
+        Name : Fact Internet Sales
+        Cuid : _2-_sQP7yEfC-nNHf3nwARg
+        Path : \
+        State : Active
+        
+Dimensions and Attributes
+-------------------------------------------------
+            
+    Dimension: Customer Key
+    -------------------------------------------------
+        Name : Customer Key
+        Cuid : _27wLAP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.CustomerKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Geography Key
+    -------------------------------------------------
+        Name : Geography Key
+        Cuid : _27z1YP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.GeographyKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Customer Alternate Key
+    -------------------------------------------------
+        Name : Customer Alternate Key
+        Cuid : _271DgP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.CustomerAlternateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Title
+    -------------------------------------------------
+        Name : Title
+        Cuid : _271qkP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.Title
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: First Name
+    -------------------------------------------------
+        Name : First Name
+        Cuid : _2724sP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.FirstName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Middle Name
+    -------------------------------------------------
+        Name : Middle Name
+        Cuid : _273fwP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.MiddleName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Last Name
+    -------------------------------------------------
+        Name : Last Name
+        Cuid : _274G0P7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.LastName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Name Style
+    -------------------------------------------------
+        Name : Name Style
+        Cuid : _274t4P7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.NameStyle
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Birth Date
+    -------------------------------------------------
+        Name : Birth Date
+        Cuid : _275U8P7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.BirthDate
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Marital Status
+    -------------------------------------------------
+        Name : Marital Status
+        Cuid : _2758AP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.MaritalStatus
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Suffix
+    -------------------------------------------------
+        Name : Suffix
+        Cuid : _276jEP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.Suffix
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Gender
+    -------------------------------------------------
+        Name : Gender
+        Cuid : _277KIP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.Gender
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Email Address
+    -------------------------------------------------
+        Name : Email Address
+        Cuid : _277xMP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.EmailAddress
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Yearly Income
+    -------------------------------------------------
+        Name : Yearly Income
+        Cuid : _277xMf7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.YearlyIncome
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Total Children
+    -------------------------------------------------
+        Name : Total Children
+        Cuid : _278YQP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.TotalChildren
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Number Children At Home
+    -------------------------------------------------
+        Name : Number Children At Home
+        Cuid : _278_UP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.NumberChildrenAtHome
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Education
+    -------------------------------------------------
+        Name : English Education
+        Cuid : _279mYP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.EnglishEducation
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Spanish Education
+    -------------------------------------------------
+        Name : Spanish Education
+        Cuid : _27-0gP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.SpanishEducation
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Education
+    -------------------------------------------------
+        Name : French Education
+        Cuid : _27_bkP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.FrenchEducation
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Occupation
+    -------------------------------------------------
+        Name : English Occupation
+        Cuid : _28ApsP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.EnglishOccupation
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Spanish Occupation
+    -------------------------------------------------
+        Name : Spanish Occupation
+        Cuid : _28BQwP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.SpanishOccupation
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Occupation
+    -------------------------------------------------
+        Name : French Occupation
+        Cuid : _28Ce4P7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.FrenchOccupation
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: House Owner Flag
+    -------------------------------------------------
+        Name : House Owner Flag
+        Cuid : _28DF8P7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.HouseOwnerFlag
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Number Cars Owned
+    -------------------------------------------------
+        Name : Number Cars Owned
+        Cuid : _28DtAP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.NumberCarsOwned
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Address Line1
+    -------------------------------------------------
+        Name : Address Line1
+        Cuid : _28E7IP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.AddressLine1
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Address Line2
+    -------------------------------------------------
+        Name : Address Line2
+        Cuid : _28FiMP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.AddressLine2
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Phone
+    -------------------------------------------------
+        Name : Phone
+        Cuid : _28GJQP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.Phone
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Date First Purchase
+    -------------------------------------------------
+        Name : Date First Purchase
+        Cuid : _28HXYP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.DateFirstPurchase
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Commute Distance
+    -------------------------------------------------
+        Name : Commute Distance
+        Cuid : _28H-cP7yEfC-nNHf3nwARg
+        Path : \Dim Customer\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimCustomer.CommuteDistance
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Date Key
+    -------------------------------------------------
+        Name : Date Key
+        Cuid : _28JMkP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.DateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Full Date Alternate Key
+    -------------------------------------------------
+        Name : Full Date Alternate Key
+        Cuid : _28JzoP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.FullDateAlternateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Day Number Of Week
+    -------------------------------------------------
+        Name : Day Number Of Week
+        Cuid : _28KasP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.DayNumberOfWeek
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Day Name Of Week
+    -------------------------------------------------
+        Name : English Day Name Of Week
+        Cuid : _28LBwP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.EnglishDayNameOfWeek
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Spanish Day Name Of Week
+    -------------------------------------------------
+        Name : Spanish Day Name Of Week
+        Cuid : _28Lo0P7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.SpanishDayNameOfWeek
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Day Name Of Week
+    -------------------------------------------------
+        Name : French Day Name Of Week
+        Cuid : _28MP4P7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.FrenchDayNameOfWeek
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Day Number Of Month
+    -------------------------------------------------
+        Name : Day Number Of Month
+        Cuid : _28M28P7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.DayNumberOfMonth
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Day Number Of Year
+    -------------------------------------------------
+        Name : Day Number Of Year
+        Cuid : _28NeAP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.DayNumberOfYear
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Week Number Of Year
+    -------------------------------------------------
+        Name : Week Number Of Year
+        Cuid : _28OFEP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.WeekNumberOfYear
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Month Name
+    -------------------------------------------------
+        Name : English Month Name
+        Cuid : _28OsIP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.EnglishMonthName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Spanish Month Name
+    -------------------------------------------------
+        Name : Spanish Month Name
+        Cuid : _28PTMP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.SpanishMonthName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Month Name
+    -------------------------------------------------
+        Name : French Month Name
+        Cuid : _28P6QP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.FrenchMonthName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Month Number Of Year
+    -------------------------------------------------
+        Name : Month Number Of Year
+        Cuid : _28QhUP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.MonthNumberOfYear
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Calendar Quarter
+    -------------------------------------------------
+        Name : Calendar Quarter
+        Cuid : _28RvcP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.CalendarQuarter
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Calendar Year
+    -------------------------------------------------
+        Name : Calendar Year
+        Cuid : _28SWgP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.CalendarYear
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Calendar Semester
+    -------------------------------------------------
+        Name : Calendar Semester
+        Cuid : _28TkoP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.CalendarSemester
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Fiscal Quarter
+    -------------------------------------------------
+        Name : Fiscal Quarter
+        Cuid : _28ULsP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.FiscalQuarter
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Fiscal Year
+    -------------------------------------------------
+        Name : Fiscal Year
+        Cuid : _28UywP7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.FiscalYear
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Fiscal Semester
+    -------------------------------------------------
+        Name : Fiscal Semester
+        Cuid : _28WA4P7yEfC-nNHf3nwARg
+        Path : \Dim Date\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimDate.FiscalSemester
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Geography Key
+    -------------------------------------------------
+        Name : Geography Key
+        Cuid : _28XPAP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: City
+    -------------------------------------------------
+        Name : City
+        Cuid : _28X2EP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: State Province Code
+    -------------------------------------------------
+        Name : State Province Code
+        Cuid : _28ZEMP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: State Province Name
+    -------------------------------------------------
+        Name : State Province Name
+        Cuid : _28ZrQP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Country Region Code
+    -------------------------------------------------
+        Name : Country Region Code
+        Cuid : _28aSUP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Country Region Name
+    -------------------------------------------------
+        Name : English Country Region Name
+        Cuid : _28bgcP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Spanish Country Region Name
+    -------------------------------------------------
+        Name : Spanish Country Region Name
+        Cuid : _28cHgP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Country Region Name
+    -------------------------------------------------
+        Name : French Country Region Name
+        Cuid : _28cukP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Postal Code
+    -------------------------------------------------
+        Name : Postal Code
+        Cuid : _28d8sP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Key
+    -------------------------------------------------
+        Name : Sales Territory Key
+        Cuid : _28hAAP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Ip Address Locator
+    -------------------------------------------------
+        Name : Ip Address Locator
+        Cuid : _28hnEP7yEfC-nNHf3nwARg
+        Path : \Dim Geography\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : [Unknown Reference]
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Product Key
+    -------------------------------------------------
+        Name : Product Key
+        Cuid : _28iOIf7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ProductKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Product Alternate Key
+    -------------------------------------------------
+        Name : Product Alternate Key
+        Cuid : _28i1MP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ProductAlternateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Product Subcategory Key
+    -------------------------------------------------
+        Name : Product Subcategory Key
+        Cuid : _28jcQP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ProductSubcategoryKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Weight Unit Measure Code
+    -------------------------------------------------
+        Name : Weight Unit Measure Code
+        Cuid : _28kDUP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.WeightUnitMeasureCode
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Size Unit Measure Code
+    -------------------------------------------------
+        Name : Size Unit Measure Code
+        Cuid : _28kqYP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.SizeUnitMeasureCode
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Product Name
+    -------------------------------------------------
+        Name : English Product Name
+        Cuid : _28lRcP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.EnglishProductName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Spanish Product Name
+    -------------------------------------------------
+        Name : Spanish Product Name
+        Cuid : _28l4gP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.SpanishProductName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Product Name
+    -------------------------------------------------
+        Name : French Product Name
+        Cuid : _28mfkP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.FrenchProductName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Standard Cost
+    -------------------------------------------------
+        Name : Standard Cost
+        Cuid : _28mfkf7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.StandardCost
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Finished Goods Flag
+    -------------------------------------------------
+        Name : Finished Goods Flag
+        Cuid : _28nGoP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.FinishedGoodsFlag
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Color
+    -------------------------------------------------
+        Name : Color
+        Cuid : _28ntsP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.Color
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Safety Stock Level
+    -------------------------------------------------
+        Name : Safety Stock Level
+        Cuid : _28oUwP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.SafetyStockLevel
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Reorder Point
+    -------------------------------------------------
+        Name : Reorder Point
+        Cuid : _28oUwf7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ReorderPoint
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: List Price
+    -------------------------------------------------
+        Name : List Price
+        Cuid : _28o70P7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ListPrice
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Size
+    -------------------------------------------------
+        Name : Size
+        Cuid : _28pi4P7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.Size
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Size Range
+    -------------------------------------------------
+        Name : Size Range
+        Cuid : _28qJ8P7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.SizeRange
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Weight
+    -------------------------------------------------
+        Name : Weight
+        Cuid : _28qxAP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.Weight
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Days To Manufacture
+    -------------------------------------------------
+        Name : Days To Manufacture
+        Cuid : _28rYEP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.DaysToManufacture
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Product Line
+    -------------------------------------------------
+        Name : Product Line
+        Cuid : _28r_IP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ProductLine
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Dealer Price
+    -------------------------------------------------
+        Name : Dealer Price
+        Cuid : _28smMP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.DealerPrice
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Class
+    -------------------------------------------------
+        Name : Class
+        Cuid : _28tNQP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.Class
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Style
+    -------------------------------------------------
+        Name : Style
+        Cuid : _28tNQf7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.Style
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Model Name
+    -------------------------------------------------
+        Name : Model Name
+        Cuid : _28t0UP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ModelName
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Large Photo
+    -------------------------------------------------
+        Name : Large Photo
+        Cuid : _28ubYP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : Blob
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.LargePhoto
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: English Description
+    -------------------------------------------------
+        Name : English Description
+        Cuid : _28vCcP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.EnglishDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: French Description
+    -------------------------------------------------
+        Name : French Description
+        Cuid : _28vpgP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.FrenchDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Chinese Description
+    -------------------------------------------------
+        Name : Chinese Description
+        Cuid : _28wQkP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ChineseDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Arabic Description
+    -------------------------------------------------
+        Name : Arabic Description
+        Cuid : _28w3oP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ArabicDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Hebrew Description
+    -------------------------------------------------
+        Name : Hebrew Description
+        Cuid : _28xesP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.HebrewDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Thai Description
+    -------------------------------------------------
+        Name : Thai Description
+        Cuid : _28yFwP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.ThaiDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: German Description
+    -------------------------------------------------
+        Name : German Description
+        Cuid : _28ys0P7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.GermanDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Japanese Description
+    -------------------------------------------------
+        Name : Japanese Description
+        Cuid : _28ys0f7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.JapaneseDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Turkish Description
+    -------------------------------------------------
+        Name : Turkish Description
+        Cuid : _2-6MsP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.TurkishDescription
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Start Date
+    -------------------------------------------------
+        Name : Start Date
+        Cuid : _2-6Msf7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : DateTime
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.StartDate
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: End Date
+    -------------------------------------------------
+        Name : End Date
+        Cuid : _2-6zwP7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : DateTime
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.EndDate
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Status
+    -------------------------------------------------
+        Name : Status
+        Cuid : _2-7a0P7yEfC-nNHf3nwARg
+        Path : \Dim Product\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimProduct.Status
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Key
+    -------------------------------------------------
+        Name : Sales Territory Key
+        Cuid : _2-8o8P7yEfC-nNHf3nwARg
+        Path : \Dim Sales Territory\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Alternate Key
+    -------------------------------------------------
+        Name : Sales Territory Alternate Key
+        Cuid : _2-9QAP7yEfC-nNHf3nwARg
+        Path : \Dim Sales Territory\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryAlternateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Region
+    -------------------------------------------------
+        Name : Sales Territory Region
+        Cuid : _2-93EP7yEfC-nNHf3nwARg
+        Path : \Dim Sales Territory\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryRegion
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Country
+    -------------------------------------------------
+        Name : Sales Territory Country
+        Cuid : _2-93Ef7yEfC-nNHf3nwARg
+        Path : \Dim Sales Territory\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryCountry
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Group
+    -------------------------------------------------
+        Name : Sales Territory Group
+        Cuid : _2--eIP7yEfC-nNHf3nwARg
+        Path : \Dim Sales Territory\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryGroup
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Image
+    -------------------------------------------------
+        Name : Sales Territory Image
+        Cuid : _2-_FMP7yEfC-nNHf3nwARg
+        Path : \Dim Sales Territory\
+        State : Active
+        Data Type : Blob
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.DimSalesTerritory.SalesTerritoryImage
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Product Key
+    -------------------------------------------------
+        Name : Product Key
+        Cuid : _2-_sQf7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.ProductKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Order Date Key
+    -------------------------------------------------
+        Name : Order Date Key
+        Cuid : _2_ATUP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.OrderDateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Due Date Key
+    -------------------------------------------------
+        Name : Due Date Key
+        Cuid : _2_A6YP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.DueDateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Ship Date Key
+    -------------------------------------------------
+        Name : Ship Date Key
+        Cuid : _2_BhcP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.ShipDateKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Customer Key
+    -------------------------------------------------
+        Name : Customer Key
+        Cuid : _2_CIgP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.CustomerKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Promotion Key
+    -------------------------------------------------
+        Name : Promotion Key
+        Cuid : _2_CvkP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.PromotionKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Currency Key
+    -------------------------------------------------
+        Name : Currency Key
+        Cuid : _2_DWoP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.CurrencyKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Territory Key
+    -------------------------------------------------
+        Name : Sales Territory Key
+        Cuid : _2_D9sP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.SalesTerritoryKey
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Order Number
+    -------------------------------------------------
+        Name : Sales Order Number
+        Cuid : _2_D9sf7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.SalesOrderNumber
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Sales Order Line Number
+    -------------------------------------------------
+        Name : Sales Order Line Number
+        Cuid : _2_EkwP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.SalesOrderLineNumber
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Revision Number
+    -------------------------------------------------
+        Name : Revision Number
+        Cuid : _2_FL0P7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.RevisionNumber
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Order Quantity
+    -------------------------------------------------
+        Name : Order Quantity
+        Cuid : _2_Fy4P7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.OrderQuantity
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Unit Price
+    -------------------------------------------------
+        Name : Unit Price
+        Cuid : _2_GZ8P7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.UnitPrice
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Unit Price Discount Pct
+    -------------------------------------------------
+        Name : Unit Price Discount Pct
+        Cuid : _2_HoEP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.UnitPriceDiscountPct
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Product Standard Cost
+    -------------------------------------------------
+        Name : Product Standard Cost
+        Cuid : _2_I2MP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.ProductStandardCost
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Total Product Cost
+    -------------------------------------------------
+        Name : Total Product Cost
+        Cuid : _2_JdQP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.TotalProductCost
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Carrier Tracking Number
+    -------------------------------------------------
+        Name : Carrier Tracking Number
+        Cuid : _2_MgkP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.CarrierTrackingNumber
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Customer Ponumber
+    -------------------------------------------------
+        Name : Customer Ponumber
+        Cuid : _2_NusP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.CustomerPONumber
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Order Date
+    -------------------------------------------------
+        Name : Order Date
+        Cuid : _2_OVwP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : DateTime
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.OrderDate
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Due Date
+    -------------------------------------------------
+        Name : Due Date
+        Cuid : _2_O80P7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : DateTime
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.DueDate
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Ship Date
+    -------------------------------------------------
+        Name : Ship Date
+        Cuid : _2_Pj4P7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : DateTime
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.ShipDate
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Year (Order)
+    -------------------------------------------------
+        Name : Year (Order)
+        Cuid : _tORKUP74EfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : YEAR(AdventureWorksDW2019.dbo.FactInternetSales.OrderDate)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Year (Ship)
+    -------------------------------------------------
+        Name : Year (Ship)
+        Cuid : _4xANsP74EfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : YEAR(AdventureWorksDW2019.dbo.FactInternetSales.ShipDate)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Dimension: Year (Due)
+    -------------------------------------------------
+        Name : Year (Due)
+        Cuid : _9_GqQP74EfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : String
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : YEAR(AdventureWorksDW2019.dbo.FactInternetSales.DueDate)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+        
+Measures and Attributes
+-------------------------------------------------
+            
+    Measure: Extended Amount
+    -------------------------------------------------
+        Name : Extended Amount
+        Cuid : _2_HBAP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : SUM(AdventureWorksDW2019.dbo.FactInternetSales.ExtendedAmount)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Measure: Freight
+    -------------------------------------------------
+        Name : Freight
+        Cuid : _2_L5gP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : SUM(AdventureWorksDW2019.dbo.FactInternetSales.Freight)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Measure: Discount Amount
+    -------------------------------------------------
+        Name : Discount Amount
+        Cuid : _2_IPIP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : SUM(AdventureWorksDW2019.dbo.FactInternetSales.DiscountAmount)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Measure: Sales Amount
+    -------------------------------------------------
+        Name : Sales Amount
+        Cuid : _2_KrYP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.SalesAmount
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Measure: Tax Amt
+    -------------------------------------------------
+        Name : Tax Amt
+        Cuid : _2_LScP7yEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : SUM(AdventureWorksDW2019.dbo.FactInternetSales.TaxAmt)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Measure: Total Units Sold
+    -------------------------------------------------
+        Name : Total Units Sold
+        Cuid : _ZuL5EP78EfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : SUM(AdventureWorksDW2019.dbo.FactInternetSales.OrderQuantity)
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
+            
+    Measure: Revenue
+    -------------------------------------------------
+        Name : Revenue
+        Cuid : _3k_XcP8BEfC-nNHf3nwARg
+        Path : \Fact Internet Sales\
+        State : Active
+        Data Type : Numeric
+        Projection Function : Sum
+        High Precision : False
+                
+        SQL Definition
+        -------------------------------------------------
+            Select : AdventureWorksDW2019.dbo.FactInternetSales.OrderQuantity * AdventureWorksDW2019.dbo.FactInternetSales.UnitPrice
+                
+        Advanced
+        -------------------------------------------------
+            Minimum Object Level Security : Public
+            Data Sensitivity Category : Uncategorized data
+            Can be used in  : Results, Filters, Sorts
