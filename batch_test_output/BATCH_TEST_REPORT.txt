@@ -1,0 +1,20 @@
+
+======================================================================
+BATCH MIGRATION SUMMARY
+======================================================================
+Timestamp: 2026-02-08T16:10:14.247740
+
+OVERVIEW:
+  Total universes: 0
+  Successful: 0
+  Failed: 0
+  Success rate: N/A
+
+TOTALS:
+  Total duration: 0.00s
+  Total tables generated: 0
+  Total measures generated: 0
+  Total relationships: 0
+
+DETAILS:
+----------------------------------------------------------------------

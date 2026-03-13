@@ -1,0 +1,17 @@
+# SAP BO Migrator - Production Dependencies
+# ==========================================
+
+# Template engine for TMDL generation
+jinja2>=3.1.0
+
+# YAML configuration parsing
+pyyaml>=6.0
+
+# Secure XML parsing (protection against XML attacks)
+defusedxml>=0.7.1
+
+# Character encoding detection
+chardet>=5.0.0
+
+# OLE2/CFB compound file support for UNV binary parsing
+olefile>=0.47

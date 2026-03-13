@@ -1,0 +1,27 @@
+# SAP BO Migrator - Development Dependencies
+# ==========================================
+
+# Include production dependencies
+-r requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-asyncio>=0.21.0
+
+# Code formatting
+black>=23.0.0
+isort>=5.12.0
+
+# Type checking
+mypy>=1.0.0
+
+# Linting
+flake8>=6.0.0
+
+# Pre-commit hooks
+pre-commit>=3.0.0
+
+# Optional: LLM integrations for advanced expression conversion
+# openai>=1.0.0
+# anthropic>=0.5.0

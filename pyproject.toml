@@ -1,0 +1,140 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sap-bo-migrator"
+version = "0.1.0"
+description = "SAP BusinessObjects to Power BI Migration Tool"
+readme = "README.md"
+license = {text = "Proprietary"}
+requires-python = ">=3.14"
+authors = [
+    {name = "BI Migrator Team"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Database",
+]
+keywords = [
+    "sap",
+    "business-objects",
+    "power-bi",
+    "migration",
+    "tmdl",
+    "dax",
+    "bi",
+]
+
+dependencies = [
+    "jinja2>=3.1.0",
+    "pyyaml>=6.0",
+    "defusedxml>=0.7.1",
+    "chardet>=5.0.0",
+    "olefile>=0.47",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+    "flake8>=6.0.0",
+    "pre-commit>=3.0.0",
+]
+llm = [
+    "openai>=1.0.0",
+    "anthropic>=0.5.0",
+]
+all = [
+    "sap-bo-migrator[dev,llm]",
+]
+
+[project.scripts]
+sap-bo-migrate = "sap_bo_migrator.main:main"
+
+[project.urls]
+"Homepage" = "https://github.com/bi-migrator/sap-bo-migrator"
+"Documentation" = "https://bi-migrator.github.io/sap-bo-migrator"
+"Bug Tracker" = "https://github.com/bi-migrator/sap-bo-migrator/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sap_bo_migrator*"]
+
+[tool.setuptools.package-data]
+sap_bo_migrator = [
+    "templates/**/*",
+    "config/*.yaml",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = [
+    "tests",
+    "build",
+    "dist",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["sap_bo_migrator"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

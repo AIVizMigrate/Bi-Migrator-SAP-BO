@@ -1,0 +1,15 @@
+{% for relationship in relationships %}
+relationship {{ relationship.id }}
+	{% if relationship.join_on_date_behavior %}
+	joinOnDateBehavior: {{ relationship.join_on_date_behavior }}
+	{% endif %}
+	fromColumn: {{ relationship.from_table }}.{{ relationship.from_column }}
+	toColumn: {{ relationship.to_table }}.{{ relationship.to_column }}
+	{% if relationship.cross_filtering_behavior %}
+	crossFilteringBehavior: {{ relationship.cross_filtering_behavior }}
+	{% endif %}
+	{{ relationship.cardinality_type }}: {{ relationship.cardinality_value }}
+	isActive: {% if relationship.is_active %}true{% else %}false{% endif %}
+
+
+{% endfor %}

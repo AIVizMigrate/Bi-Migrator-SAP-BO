@@ -1,0 +1,10 @@
+{% for expression in expressions %}
+expression {{ expression.name }} = {{ expression.expression }}{% if expression.is_parameter_query %} meta [IsParameterQuery=true, ExpressionIdentifier={{ expression.expression_identifier }}, Type="{{ expression.pq_type }}", IsParameterQueryRequired=true]{% endif %}{{ '\n' }}
+{% if expression.parameter_values_column %}    parameterValuesColumn: {{ expression.parameter_values_column }}{{ '\n' }}
+{% endif %}{% if expression.description %}    annotation Description = "{{ expression.description | replace('"', '\\"') }}"{{ '\n' }}
+{% endif %}{% if expression.is_parameter_query %}    annotation PBI_NavigationStepName = Navigation{{ '\n' }}
+
+    annotation PBI_ResultType = {{ expression.result_type }}{{ '\n' }}
+{% endif %}
+
+{% endfor %}

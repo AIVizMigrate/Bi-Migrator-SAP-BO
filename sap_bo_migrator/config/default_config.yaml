@@ -1,0 +1,100 @@
+# SAP BO Migrator Default Configuration
+# =====================================
+# This file contains the default configuration settings for
+# SAP BusinessObjects to Power BI migration.
+
+# Parser Settings
+parser:
+  # Maximum file size to process (in MB)
+  max_file_size_mb: 100
+
+  # Default encoding for reading files
+  default_encoding: "utf-8"
+
+  # Fallback encodings to try if default fails
+  fallback_encodings:
+    - "utf-8"
+    - "utf-16"
+    - "iso-8859-1"
+    - "cp1252"
+
+  # Strict mode - fail on any parsing error
+  strict_mode: false
+
+  # Skip objects that fail to parse instead of failing entire migration
+  skip_invalid_objects: true
+
+  # Preserve original SAP BO names (don't sanitize for Power BI)
+  preserve_original_names: false
+
+# Converter Settings
+converter:
+  # Use LLM for complex expression conversion fallback
+  use_llm_fallback: false
+
+  # Minimum confidence threshold for LLM conversions
+  llm_confidence_threshold: 0.7
+
+  # Default data type for string columns
+  default_string_type: "string"
+
+  # Default data type for numeric columns
+  default_numeric_type: "double"
+
+  # Wrap converted expressions in CALCULATE when appropriate
+  wrap_in_calculate: true
+
+  # Use strict DAX syntax validation
+  use_strict_dax: true
+
+# Generator Settings
+generator:
+  # TMDL compatibility level
+  tmdl_version: "1567"
+
+  # Culture for the generated model
+  culture: "en-US"
+
+  # Sanitize object names for Power BI compatibility
+  sanitize_names: true
+
+  # Maximum length for object names
+  max_name_length: 100
+
+  # Suffix for generated measures table
+  measures_table_suffix: "_Measures"
+
+  # Generate partition definitions
+  generate_partitions: true
+
+  # Default data import mode
+  default_import_mode: "import"
+
+# Output Settings
+output:
+  # Create subdirectories for organized output
+  create_subdirectories: true
+
+  # Output file encoding
+  output_encoding: "utf-8"
+
+  # Logging level (DEBUG, INFO, WARNING, ERROR)
+  log_level: "INFO"
+
+  # Write logs to file
+  log_to_file: false
+
+  # Log file path (if log_to_file is true)
+  log_file_path: null
+
+# Function Mappings
+# Override default function mappings here
+function_mappings:
+  # Example: map custom SAP BO function to DAX
+  # MyCustomFunc: "CUSTOM_DAX_FUNC"
+
+# Data Type Mappings
+# Override default data type mappings here
+datatype_mappings:
+  # Example: force specific type mapping
+  # my_custom_type: "string"
